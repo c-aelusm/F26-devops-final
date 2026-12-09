@@ -1,0 +1,56 @@
+---
+- hosts: all
+  become: true
+
+  tasks:
+    - name: Install prerequisites
+      ansible.builtin.apt:
+        name:
+          - curl
+          - gnupg
+          - build-essential
+          - python3-debian
+          - nodejs
+          - npm
+          - docker.io
+          - git
+        state: present
+        update_cache: true
+
+    - name: Install express
+      community.general.npm:
+        name: express
+        global: true
+
+    - name: Clone repository
+      ansible.builtin.git:
+        repo: 'https://github.com/c-aelusm/F26-devops-final'
+        dest: /repo
+        update: true
+
+    - name: Remove old container
+      community.docker.docker_container:
+        name: url_shortener_start
+        state: absent
+
+    - name: Remove previous image
+      community.docker.docker_image_remove:
+        name: url_shortener_build:1.0.0
+
+    - name: Build and load image
+      community.docker.docker_image_build:
+        name: url_shortener_build:1.0.0
+        path: /repo
+        pull: true
+
+    - name: Start container
+      community.docker.docker_container:
+        name: url_shortener_start
+        image: url_shortener_build:1.0.0
+        state: started
+        pull: never
+        restart_policy: always
+        ports:
+          - "3000:3000"
+        env:
+          ENVIRONMENT: production
