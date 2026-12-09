@@ -78,10 +78,10 @@ getting and having it explain what was going wrong. I verified its accuracy by r
 and making sure there were no errors.
 
 ## Other Sources
-For configuring Dockerfile: 
+For configuring Dockerfile:      
 https://builder.aws.com/content/2mZS8pQknB6xAsjPK3cYH63mFps/dockerfile-for-a-nodejs-application
 
-For help with playbook: 
+For help with playbook:     
 https://www.digitalocean.com/community/tutorials/how-to-use-ansible-to-install-and-set-up-docker-on-ubuntu-22-04#step-6-reviewing-your-complete-playbook
 
 https://oneuptime.com/blog/post/2026-02-21-ansible-deploy-nodejs-application/view
