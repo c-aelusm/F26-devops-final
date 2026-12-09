@@ -1,3 +1,5 @@
+## Building, Running, and Testing
+
 To build the docker container, open a terminal and input "docker build -t url-shortener ."
 
 To run it, input "docker run -d --name url-shortener -p 3000:3000 url-shortener"
